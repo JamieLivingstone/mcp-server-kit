@@ -1,0 +1,26 @@
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { logger } from '../lib/logger.ts';
+
+export function register{{pascalCase name}}Resource(server: McpServer) {
+  server.registerResource(
+    '{{camelCase name}}',
+    '{{uriScheme}}://{{camelCase name}}',
+    { description: '{{description}}' },
+    async () => {
+      logger.info('Fetching {{camelCase name}} resource');
+
+      // TODO: Implement resource data fetching logic
+      const output = '# {{titleCase name}}\n\nResource implementation pending.';
+
+      return {
+        contents: [
+          {
+            uri: '{{uriScheme}}://{{camelCase name}}',
+            mimeType: '{{mimeType}}',
+            text: output,
+          },
+        ],
+      };
+    },
+  );
+}

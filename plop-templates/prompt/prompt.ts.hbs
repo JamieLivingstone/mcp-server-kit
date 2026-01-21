@@ -1,0 +1,27 @@
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
+
+export function register{{pascalCase name}}Prompt(server: McpServer) {
+  server.registerPrompt(
+    '{{kebabCase name}}',
+    {
+      description: '{{description}}',
+      // TODO: Define your arguments - these are inputs the user provides when using the prompt
+      argsSchema: {
+        input: z.string().describe('Replace with your argument description'),
+      },
+    },
+    ({ input }) => ({
+      messages: [
+        {
+          role: 'user',
+          content: {
+            type: 'text',
+            // TODO: Add your prompt instructions here
+            text: `Input: ${input}`,
+          },
+        },
+      ],
+    }),
+  );
+}

@@ -1,0 +1,36 @@
+import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { z } from 'zod';
+import { logger } from '../lib/logger.ts';
+
+export function register{{pascalCase name}}Tool(server: McpServer) {
+  server.registerTool(
+    '{{kebabCase name}}',
+    {
+      title: '{{titleCase name}}',
+      description: '{{description}}',
+      inputSchema: z.object({
+        // TODO: Define your input schema
+        input: z.string().describe('Replace with your input description'),
+      }),
+    },
+    async ({ input }) => {
+      logger.info('{{pascalCase name}} tool invoked', { input });
+
+      try {
+        // TODO: Implement tool logic
+        const result = `Processed: ${input}`;
+
+        return {
+          content: [{ type: 'text' as const, text: result }],
+        };
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        logger.error('{{pascalCase name}} tool failed', { error: message });
+
+        return {
+          content: [{ type: 'text' as const, text: `Error: ${message}` }],
+        };
+      }
+    },
+  );
+}
